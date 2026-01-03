@@ -1,6 +1,5 @@
 import flet as ft
 from UI.alert import AlertManager
-
 class View:
     def __init__(self, page: ft.Page):
         # Page
@@ -8,22 +7,16 @@ class View:
         self.page.title = "Lab10"
         self.page.horizontal_alignment = "center"
         self.page.theme_mode = ft.ThemeMode.DARK
-
         # Alert
         self.alert = AlertManager(page)
-
         # Controller
         self.controller = None
-
     def show_alert(self, messaggio):
         self.alert.show_alert(messaggio)
-
     def set_controller(self, controller):
         self.controller = controller
-
     def update(self):
         self.page.update()
-
     def load_interface(self):
         """ Crea e aggiunge gli elementi di UI alla pagina e la aggiorna."""
         # Intestazione
@@ -56,7 +49,7 @@ class View:
             ft.Container(
                 content=self.lista_visualizzazione,
                 height=430,
-                border=ft.border.all(1, ft.Colors.BLACK),
+                border=ft.border.all(1, ft.colors.BLACK),
                 padding=10,
             )
         )
